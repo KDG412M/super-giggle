@@ -1,1 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storap</title>
+<style>
+body{font-family:Arial;margin:0;background:#f1f5f9;color:#17324d}
+header{background:#123653;color:white;padding:20px}
+header h1{color:#53d6a0}
+nav{display:flex;flex-wrap:wrap;background:#205273}
+nav button{padding:14px;border:0;background:none;color:white}
+main{padding:15px}
+section{display:none;background:white;padding:18px;margin:12px 0;border-radius:10px}
+section.active{display:block}
+input{display:block;width:90%;padding:12px;margin:10px 0}
+.action{background:#07845d;color:white;padding:12px;border:0;border-radius:6px}
+</style>
+</head>
+<body>
+<header><h1>STORAP</h1><p>Business Management Assistant</p></header>
+<nav>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('cash')">Cash Book</button>
+<button onclick="show('balance')">Balance Sheet</button>
+<button onclick="show('calc')">Calculator</button>
+<button onclick="show('sheet')">Spreadsheet</button>
+</nav>
+<main>
+<section id="home" class="active"><h2>Welcome to Storap</h2><p>Manage your business.</p></section>
+<section id="cash">
+<h2>Cash Book</h2>
+<input id="desc" placeholder="Description">
+<input id="amount" type="number" placeholder="Amount">
+<select id="kind"><option value="income">Money received</option><option value="expense">Money paid</option></select>
+<button class="action" onclick="add()">Save transaction</button>
+<div id="records"></div>
+</section>
+<section id="balance">
+<h2>Balance Sheet</h2>
+<input id="assets" type="number" placeholder="Assets">
+<input id="liabilities" type="number" placeholder="Liabilities">
+<button class="action" onclick="equity.textContent='KSh '+(Number(assets.value)-Number(liabilities.value))">Calculate</button>
+<h3 id="equity">KSh 0</h3>
+</section>
+<section id="calc">
+<h2>Calculator</h2>
+<input id="screen" placeholder="Example: 100+50">
+<button class="action" onclick="try{screen.value=Function('return ('+screen.value+')')()}catch(e){screen.value='Error'}">Calculate</button>
+</section>
+<section id="sheet">
+<h2>Spreadsheet</h2>
+<table><tr><th>Item</th><th>Quantity</th><th>Price</th></tr></table>
+<button class="action" onclick="document.querySelector('table').innerHTML+='<tr><td>Item</td><td>1</td><td>0</td></tr>'">Add row</button>
+</section>
+</main>
+<script>
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+let data=JSON.parse(localStorage.getItem('storap')||'[]');
+function add(){
+let d=desc.value,a=Number(amount.value),t=kind.value;
+if(!d||a<=0){alert('Enter valid details');return}
+data.push({d,a,t});
+localStorage.setItem('storap',JSON.stringify(data));
+records.innerHTML=data.map(x=>x.d+' - '+x.t+' - KSh '+x.a).join('<br>');
+}
+records.innerHTML=data.map(x=>x.d+' - '+x.t+' - KSh '+x.a).join('<br>');
+</script>
+</body>
+</html>
 create storap homepage
