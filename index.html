@@ -1,72 +1,181 @@
-
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storap</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<title>Storap — Business Management</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-body{font-family:Arial;margin:0;background:#f1f5f9;color:#17324d}
-header{background:#123653;color:white;padding:20px}
-header h1{color:#53d6a0}
-nav{display:flex;flex-wrap:wrap;background:#205273}
-nav button{padding:14px;border:0;background:none;color:white}
-main{padding:15px}
-section{display:none;background:white;padding:18px;margin:12px 0;border-radius:10px}
-section.active{display:block}
-input{display:block;width:90%;padding:12px;margin:10px 0}
-.action{background:#07845d;color:white;padding:12px;border:0;border-radius:6px}
+:root{--navy:#101a35;--blue:#3157d5;--ink:#18223b;--muted:#71809b;--line:#e5eaf2;--bg:#f4f7fb;--white:#fff;--green:#16845b;--red:#c64747;--gold:#bd8a25}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#101a35,#243e78);color:white;padding:18px 18px 20px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1200px;margin:auto}.brand{font-weight:850;font-size:24px;letter-spacing:.4px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.7;letter-spacing:1.4px}
+.pill{font-size:11px;background:#ffffff20;border:1px solid #ffffff35;padding:6px 9px;border-radius:30px}
+main{max-width:1200px;margin:20px auto;padding:0 14px 80px;display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav{background:white;border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content;position:sticky;top:92px}
+nav button{width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:10px;color:#50607b;font-weight:650;cursor:pointer}
+nav button.active,nav button:hover{background:#edf2ff;color:var(--blue)}
+.content{min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 16px}.pagehead h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 4px 18px #1d315008}
+.klabel{font-size:12px;color:var(--muted);font-weight:650}.value{font-size:25px;font-weight:800;margin-top:6px}.positive{color:var(--green)}.negative{color:var(--red)}
+.panel{margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;font-weight:700;background:var(--blue);color:white}
+button.secondary,.btn.secondary{background:#edf1f8;color:#33415f}button.danger{background:#fff0f0;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+label{font-size:12px;color:#61708a;font-weight:700;display:block}input,select,textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #dce3ee;border-radius:9px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #cbd7ff;border-color:var(--blue)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:#66748d;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.empty{text-align:center;color:var(--muted);padding:25px}.tag{padding:4px 7px;border-radius:20px;background:#eef2fa;color:#53627e;font-size:11px;font-weight:700}
+.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.5}.balance{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.mobilebar{display:none}.notice{padding:11px 13px;background:#fff8e8;border:1px solid #f1dfb4;border-radius:10px;color:#765b20;font-size:12px;margin-bottom:14px}
+@media(max-width:850px){main{grid-template-columns:1fr;margin-top:12px}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}nav button{white-space:nowrap;width:auto;padding:9px 11px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media(max-width:520px){.formgrid{grid-template-columns:1fr 1fr}.pagehead h1{font-size:21px}.value{font-size:21px}.card{padding:12px}}
 </style>
 </head>
 <body>
-<header><h1>STORAP</h1><p>Business Management Assistant</p></header>
-<nav>
-<button onclick="show('home')">Dashboard</button>
-<button onclick="show('cash')">Cash Book</button>
-<button onclick="show('balance')">Balance Sheet</button>
-<button onclick="show('calc')">Calculator</button>
-<button onclick="show('sheet')">Spreadsheet</button>
-</nav>
+<header><div class="top"><div class="brand">STORAP<small>BUSINESS CONTROL CENTRE</small></div><span class="pill">OFFLINE-FIRST • LOCAL DATA</span></div></header>
 <main>
-<section id="home" class="active"><h2>Welcome to Storap</h2><p>Manage your business.</p></section>
-<section id="cash">
-<h2>Cash Book</h2>
-<input id="desc" placeholder="Description">
-<input id="amount" type="number" placeholder="Amount">
-<select id="kind"><option value="income">Money received</option><option value="expense">Money paid</option></select>
-<button class="action" onclick="add()">Save transaction</button>
-<div id="records"></div>
-</section>
-<section id="balance">
-<h2>Balance Sheet</h2>
-<input id="assets" type="number" placeholder="Assets">
-<input id="liabilities" type="number" placeholder="Liabilities">
-<button class="action" onclick="equity.textContent='KSh '+(Number(assets.value)-Number(liabilities.value))">Calculate</button>
-<h3 id="equity">KSh 0</h3>
-</section>
-<section id="calc">
-<h2>Calculator</h2>
-<input id="screen" placeholder="Example: 100+50">
-<button class="action" onclick="try{screen.value=Function('return ('+screen.value+')')()}catch(e){screen.value='Error'}">Calculate</button>
-</section>
-<section id="sheet">
-<h2>Spreadsheet</h2>
-<table><tr><th>Item</th><th>Quantity</th><th>Price</th></tr></table>
-<button class="action" onclick="document.querySelector('table').innerHTML+='<tr><td>Item</td><td>1</td><td>0</td></tr>'">Add row</button>
+<nav id="nav">
+<button class="active" data-page="dashboard">▦ Dashboard</button>
+<button data-page="sales">↗ Sales Book</button>
+<button data-page="expenses">↘ Expenses Book</button>
+<button data-page="inventory">▤ Stock / Inventory</button>
+<button data-page="cashbook">▣ Cash Book</button>
+<button data-page="debts">⇄ Debtors & Creditors</button>
+<button data-page="reports">▥ Financial Reports</button>
+<button data-page="tools">＋ Tools</button>
+<button data-page="settings">⚙ Settings & Backup</button>
+</nav>
+<section class="content">
+<div id="dashboard" class="page">
+<div class="pagehead"><div><h1>Business overview</h1><div class="sub">A live view of your business records.</div></div><span class="tag" id="today"></span></div>
+<div class="cards">
+<div class="card"><div class="klabel">Total sales</div><div class="value" id="dSales">KSh 0</div></div>
+<div class="card"><div class="klabel">Expenses</div><div class="value" id="dExpenses">KSh 0</div></div>
+<div class="card"><div class="klabel">Cash balance</div><div class="value" id="dCash">KSh 0</div></div>
+<div class="card"><div class="klabel">Estimated profit</div><div class="value" id="dProfit">KSh 0</div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h2>Business records</h2><div class="balance"><span>Sales entries</span><b id="countSales">0</b></div><div class="balance"><span>Expense entries</span><b id="countExpenses">0</b></div><div class="balance"><span>Stock items</span><b id="countStock">0</b></div><div class="balance"><span>Open debts</span><b id="countDebts">0</b></div></div>
+<div class="panel"><h2>Quick actions</h2><div class="actions"><button onclick="showPage('sales')">Record a sale</button><button onclick="showPage('expenses')" class="secondary">Add expense</button><button onclick="showPage('inventory')" class="secondary">Add stock</button><button onclick="showPage('debts')" class="secondary">Record debt</button></div><p class="hint">Record transactions as they happen. Storap updates the related business summaries automatically.</p></div>
+</div>
+<div class="notice">Important: Storap saves records on this device. Export a backup regularly. Clearing browser data or changing phones can remove locally stored records.</div>
+</div>
+
+<div id="sales" class="page hidden">
+<div class="pagehead"><div><h1>Sales Book</h1><div class="sub">Record daily sales, income and customer payments.</div></div></div>
+<div class="panel"><h2>New sale</h2><form id="saleForm" class="formgrid">
+<label>Date<input name="date" type="date" required></label><label>Item / description<input name="item" required placeholder="e.g. 2 kg beans"></label><label>Quantity<input name="qty" type="number" min=".01" step=".01" value="1" required></label>
+<label>Unit price (KSh)<input name="price" type="number" min="0" step=".01" required></label><label>Customer<input name="customer" placeholder="Walk-in customer"></label><label>Payment method<select name="method"><option>Cash</option><option>M-Pesa</option><option>Bank</option><option>Credit</option></select></label>
+<div class="actions" style="grid-column:1/-1"><button>Save sale</button></div></form></div>
+<div class="panel"><h2>Sales register</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Customer</th><th>Method</th><th>Total</th><th></th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+</div>
+
+<div id="expenses" class="page hidden">
+<div class="pagehead"><div><h1>Expenses Book</h1><div class="sub">Track every amount spent by the business.</div></div></div>
+<div class="panel"><h2>New expense</h2><form id="expenseForm" class="formgrid">
+<label>Date<input name="date" type="date" required></label><label>Expense description<input name="item" required placeholder="e.g. Transport"></label><label>Category<select name="category"><option>Stock purchase</option><option>Transport</option><option>Rent</option><option>Utilities</option><option>Wages</option><option>Other</option></select></label>
+<label>Amount (KSh)<input name="amount" type="number" min=".01" step=".01" required></label><label>Paid using<select name="method"><option>Cash</option><option>M-Pesa</option><option>Bank</option><option>Credit</option></select></label><label>Notes<input name="notes" placeholder="Optional"></label>
+<div class="actions" style="grid-column:1/-1"><button>Save expense</button></div></form></div>
+<div class="panel"><h2>Expenses register</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Method</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</div>
+
+<div id="inventory" class="page hidden">
+<div class="pagehead"><div><h1>Stock / Inventory Book</h1><div class="sub">Track goods purchased, sold and remaining.</div></div></div>
+<div class="panel"><h2>Add stock item / purchase</h2><form id="stockForm" class="formgrid">
+<label>Date<input name="date" type="date" required></label><label>Item name<input name="item" required placeholder="e.g. Beans"></label><label>Quantity received<input name="qty" type="number" min=".01" step=".01" required></label>
+<label>Unit cost (KSh)<input name="cost" type="number" min="0" step=".01" required></label><label>Supplier<input name="supplier" placeholder="Supplier name"></label><label>Notes<input name="notes"></label>
+<div class="actions" style="grid-column:1/-1"><button>Add stock</button></div></form></div>
+<div class="panel"><h2>Current stock</h2><div class="tablewrap"><table><thead><tr><th>Item</th><th>Qty in</th><th>Qty sold</th><th>Remaining</th><th>Avg. unit cost</th><th>Stock value</th></tr></thead><tbody id="stockRows"></tbody></table></div><p class="hint">Sales reduce stock when the sale item matches an inventory item name. Check quantities and correct any unmatched entries manually.</p></div>
+</div>
+
+<div id="cashbook" class="page hidden">
+<div class="pagehead"><div><h1>Cash Book</h1><div class="sub">Money received and paid out, including cash, M-Pesa and bank.</div></div></div>
+<div class="cards"><div class="card"><div class="klabel">Money received</div><div class="value positive" id="cashIn">KSh 0</div></div><div class="card"><div class="klabel">Money paid</div><div class="value negative" id="cashOut">KSh 0</div></div><div class="card"><div class="klabel">Net movement</div><div class="value" id="cashNet">KSh 0</div></div><div class="card"><div class="klabel">Entries</div><div class="value" id="cashCount">0</div></div></div>
+<div class="panel"><h2>Manual cash entry</h2><form id="cashForm" class="formgrid">
+<label>Date<input name="date" type="date" required></label><label>Details<input name="details" required placeholder="e.g. Owner capital"></label><label>Type<select name="type"><option value="in">Money received</option><option value="out">Money paid</option></select></label>
+<label>Amount (KSh)<input name="amount" type="number" min=".01" step=".01" required></label><label>Account<select name="method"><option>Cash</option><option>M-Pesa</option><option>Bank</option></select></label><label>Reference<input name="ref" placeholder="Optional"></label>
+<div class="actions" style="grid-column:1/-1"><button>Save cash entry</button></div></form></div>
+<div class="panel"><h2>Cash book register</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Details</th><th>Account</th><th>Received</th><th>Paid</th><th>Source</th></tr></thead><tbody id="cashRows"></tbody></table></div></div>
+</div>
+
+<div id="debts" class="page hidden">
+<div class="pagehead"><div><h1>Debtors & Creditors Book</h1><div class="sub">Track customers who owe you and suppliers you owe.</div></div></div>
+<div class="cards"><div class="card"><div class="klabel">Customers owe you</div><div class="value positive" id="debtorsTotal">KSh 0</div></div><div class="card"><div class="klabel">You owe suppliers</div><div class="value negative" id="creditorsTotal">KSh 0</div></div></div>
+<div class="panel"><h2>Record a debt or supplier bill</h2><form id="debtForm" class="formgrid">
+<label>Date<input name="date" type="date" required></label><label>Person / business<input name="party" required placeholder="Customer or supplier"></label><label>Record type<select name="type"><option value="debtor">Customer owes me</option><option value="creditor">I owe supplier</option></select></label>
+<label>Description<input name="details" placeholder="Goods / service"></label><label>Amount (KSh)<input name="amount" type="number" min=".01" step=".01" required></label><label>Due date<input name="due" type="date"></label>
+<div class="actions" style="grid-column:1/-1"><button>Save record</button></div></form></div>
+<div class="panel"><h2>Debt register</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Person</th><th>Type</th><th>Description</th><th>Original</th><th>Paid</th><th>Balance</th><th>Action</th></tr></thead><tbody id="debtRows"></tbody></table></div></div>
+</div>
+
+<div id="reports" class="page hidden">
+<div class="pagehead"><div><h1>Financial Reports</h1><div class="sub">Management summaries based on entries recorded in Storap.</div></div></div>
+<div class="grid2"><div class="panel"><h2>Profit & Loss (simple)</h2><div class="balance"><span>Sales income</span><b id="rSales">KSh 0</b></div><div class="balance"><span>Expenses recorded</span><b id="rExpenses">KSh 0</b></div><div class="balance"><span>Estimated net profit</span><b id="rProfit">KSh 0</b></div></div>
+<div class="panel"><h2>Balance Sheet (simplified)</h2><div class="balance"><span>Cash / bank net balance</span><b id="rCash">KSh 0</b></div><div class="balance"><span>Stock value estimate</span><b id="rStock">KSh 0</b></div><div class="balance"><span>Debtors outstanding</span><b id="rDebtors">KSh 0</b></div><div class="balance"><span>Creditors outstanding</span><b id="rCreditors">KSh 0</b></div><p class="hint">This is a simplified management view, not a complete double-entry accounting statement.</p></div></div>
+</div>
+
+<div id="tools" class="page hidden">
+<div class="pagehead"><div><h1>Business Tools</h1><div class="sub">Calculator and quick spreadsheet.</div></div></div>
+<div class="grid2"><div class="panel"><h2>Calculator</h2><label>Enter calculation<input id="calcInput" placeholder="e.g. 250*12-300"></label><button style="margin-top:10px" onclick="calculate()">Calculate</button><div class="value" id="calcResult">—</div><p class="hint">Use numbers and + − × ÷ parentheses. Avoid entering other text.</p></div>
+<div class="panel"><h2>Quick spreadsheet</h2><textarea id="sheet" rows="7" placeholder="Item,Quantity,Amount&#10;Beans,2,250"></textarea><div class="actions" style="margin-top:9px"><button onclick="downloadCSV()">Export CSV</button><button class="secondary" onclick="sumSheet()">Sum numeric cells</button></div><div class="hint" id="sheetResult"></div></div></div>
+</div>
+
+<div id="settings" class="page hidden">
+<div class="pagehead"><div><h1>Settings & Backup</h1><div class="sub">Protect your business records and set your business name.</div></div></div>
+<div class="panel"><h2>Business profile</h2><label>Business name<input id="businessName" placeholder="My Business"></label><button onclick="saveBusiness()" style="margin-top:10px">Save profile</button></div>
+<div class="panel"><h2>Backup and restore</h2><p class="hint">Download a backup file and keep it somewhere safe. Restore replaces the records currently on this device.</p><div class="actions"><button onclick="backup()">Download backup</button><label class="btn secondary">Restore backup<input id="restoreFile" type="file" accept="application/json" style="display:none" onchange="restore(event)"></label><button class="danger" onclick="clearData()">Clear all records</button></div></div>
+</div>
 </section>
 </main>
 <script>
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-let data=JSON.parse(localStorage.getItem('storap')||'[]');
-function add(){
-let d=desc.value,a=Number(amount.value),t=kind.value;
-if(!d||a<=0){alert('Enter valid details');return}
-data.push({d,a,t});
-localStorage.setItem('storap',JSON.stringify(data));
-records.innerHTML=data.map(x=>x.d+' - '+x.t+' - KSh '+x.a).join('<br>');
+const $=id=>document.getElementById(id), money=n=>'KSh '+(Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('storap_db_v2')||'{"sales":[],"expenses":[],"stock":[],"cash":[],"debts":[],"profile":{"name":"My Business"}}');
+function save(){localStorage.setItem('storap_db_v2',JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo(0,0);render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function formObj(form){return Object.fromEntries(new FormData(form).entries())}
+function addCash(date,details,type,amount,method,source){db.cash.push({id:id(),date,details,type,amount:Number(amount),method,source})}
+function del(arr,key){if(confirm('Delete this record?')){db[key]=db[key].filter(x=>x.id!==arr);save()}}
+function setupDateForms(){document.querySelectorAll('input[type=date]').forEach(x=>{if(!x.value)x.value=today})}
+$('saleForm').onsubmit=e=>{e.preventDefault();let x=formObj(e.target);x.id=id();x.qty=+x.qty;x.price=+x.price;x.total=x.qty*x.price;db.sales.push(x);if(x.method!=='Credit')addCash(x.date,'Sale: '+x.item,'in',x.total,x.method,'Sale');else db.debts.push({id:id(),date:x.date,party:x.customer||'Customer',type:'debtor',details:'Sale: '+x.item,amount:x.total,paid:0,due:''});save();e.target.reset();setupDateForms()};
+$('expenseForm').onsubmit=e=>{e.preventDefault();let x=formObj(e.target);x.id=id();x.amount=+x.amount;db.expenses.push(x);if(x.method!=='Credit')addCash(x.date,'Expense: '+x.item,'out',x.amount,x.method,'Expense');else db.debts.push({id:id(),date:x.date,party:x.notes||'Supplier',type:'creditor',details:x.item,amount:x.amount,paid:0,due:''});save();e.target.reset();setupDateForms()};
+$('stockForm').onsubmit=e=>{e.preventDefault();let x=formObj(e.target);x.id=id();x.qty=+x.qty;x.cost=+x.cost;db.stock.push(x);addCash(x.date,'Stock purchase: '+x.item,'out',x.qty*x.cost,'Cash','Stock');save();e.target.reset();setupDateForms()};
+$('cashForm').onsubmit=e=>{e.preventDefault();let x=formObj(e.target);x.id=id();x.amount=+x.amount;x.source='Manual';db.cash.push(x);save();e.target.reset();setupDateForms()};
+$('debtForm').onsubmit=e=>{e.preventDefault();let x=formObj(e.target);x.id=id();x.amount=+x.amount;x.paid=0;db.debts.push(x);save();e.target.reset();setupDateForms()};
+function rows(id,html){$(id).innerHTML=html||'<tr><td colspan="10" class="empty">No records yet.</td></tr>'}
+function render(){
+let sales=db.sales.reduce((a,x)=>a+x.total,0), expenses=db.expenses.reduce((a,x)=>a+x.amount,0),cin=db.cash.filter(x=>x.type==='in').reduce((a,x)=>a+x.amount,0),cout=db.cash.filter(x=>x.type==='out').reduce((a,x)=>a+x.amount,0),cash=cin-cout;
+$('dSales').textContent=money(sales);$('dExpenses').textContent=money(expenses);$('dCash').textContent=money(cash);$('dProfit').textContent=money(sales-expenses);
+$('countSales').textContent=db.sales.length;$('countExpenses').textContent=db.expenses.length;$('countStock').textContent=db.stock.length;$('countDebts').textContent=db.debts.filter(x=>x.amount-x.paid>0).length;
+rows('salesRows',db.sales.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.item)}</td><td>${x.qty}</td><td>${esc(x.customer||'—')}</td><td>${x.method}</td><td>${money(x.total)}</td><td><button class="danger" onclick="del('${x.id}','sales')">Delete</button></td></tr>`).join(''));
+rows('expenseRows',db.expenses.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.item)}</td><td>${x.category}</td><td>${x.method}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="del('${x.id}','expenses')">Delete</button></td></tr>`).join(''));
+let names=[...new Set(db.stock.map(x=>x.item.trim().toLowerCase()))];
+rows('stockRows',names.map(n=>{let items=db.stock.filter(x=>x.item.trim().toLowerCase()===n),sold=db.sales.filter(x=>x.item.trim().toLowerCase()===n).reduce((a,x)=>a+x.qty,0),qty=items.reduce((a,x)=>a+x.qty,0),cost=items.reduce((a,x)=>a+x.qty*x.cost,0)/Math.max(qty,.0001),remaining=qty-sold;return `<tr><td>${esc(items[0].item)}</td><td>${qty}</td><td>${sold}</td><td>${remaining}</td><td>${money(cost)}</td><td>${money(Math.max(0,remaining)*cost)}</td></tr>`}).join(''));
+$('cashIn').textContent=money(cin);$('cashOut').textContent=money(cout);$('cashNet').textContent=money(cash);$('cashCount').textContent=db.cash.length;
+rows('cashRows',db.cash.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.details)}</td><td>${x.method||''}</td><td>${x.type==='in'?money(x.amount):'—'}</td><td>${x.type==='out'?money(x.amount):'—'}</td><td>${x.source||'Manual'}</td></tr>`).join(''));
+let debtors=db.debts.filter(x=>x.type==='debtor').reduce((a,x)=>a+x.amount-(x.paid||0),0),creditors=db.debts.filter(x=>x.type==='creditor').reduce((a,x)=>a+x.amount-(x.paid||0),0);
+$('debtorsTotal').textContent=money(debtors);$('creditorsTotal').textContent=money(creditors);
+rows('debtRows',db.debts.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.party)}</td><td>${x.type==='debtor'?'Debtor':'Creditor'}</td><td>${esc(x.details||'')}</td><td>${money(x.amount)}</td><td>${money(x.paid||0)}</td><td>${money(x.amount-(x.paid||0))}</td><td><button class="secondary" onclick="payDebt('${x.id}')">Add payment</button></td></tr>`).join(''));
+let stockVal=0;names.forEach(n=>{let items=db.stock.filter(x=>x.item.trim().toLowerCase()===n),q=items.reduce((a,x)=>a+x.qty,0),sold=db.sales.filter(x=>x.item.trim().toLowerCase()===n).reduce((a,x)=>a+x.qty,0),v=items.reduce((a,x)=>a+x.qty*x.cost,0)/Math.max(q,.0001);stockVal+=Math.max(0,q-sold)*v});
+$('rSales').textContent=money(sales);$('rExpenses').textContent=money(expenses);$('rProfit').textContent=money(sales-expenses);$('rCash').textContent=money(cash);$('rStock').textContent=money(stockVal);$('rDebtors').textContent=money(debtors);$('rCreditors').textContent=money(creditors);
+$('businessName').value=db.profile.name||'';document.title=(db.profile.name||'Storap')+' — Storap';
 }
-records.innerHTML=data.map(x=>x.d+' - '+x.t+' - KSh '+x.a).join('<br>');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function payDebt(k){let x=db.debts.find(d=>d.id===k);let n=Number(prompt('Enter payment amount (KSh). Outstanding: '+(x.amount-x.paid)));if(!n||n<=0||n>x.amount-x.paid)return alert('Enter a valid amount not greater than the balance.');x.paid=(x.paid||0)+n;let isIn=x.type==='debtor';addCash(today,(isIn?'Received from ':'Paid to ')+x.party,isIn?'in':'out',n,'Cash','Debt payment');save()}
+function calculate(){let s=$('calcInput').value;if(!/^[0-9+\-*/().\s%]+$/.test(s))return $('calcResult').textContent='Invalid expression';try{let v=Function('"use strict";return ('+s.replace(/%/g,'/100')+')')();$('calcResult').textContent=Number.isFinite(v)?v.toLocaleString('en-KE'): 'Invalid'}catch{$('calcResult').textContent='Check calculation'}}
+function downloadCSV(){let csv=$('sheet').value;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='storap-spreadsheet.csv';a.click();URL.revokeObjectURL(a.href)}
+function sumSheet(){let nums=($('sheet').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number);$('sheetResult').textContent='Sum of all numbers: '+money(nums.reduce((a,b)=>a+b,0))}
+function saveBusiness(){db.profile.name=$('businessName').value.trim()||'My Business';save();alert('Business profile saved.')}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='storap-backup-'+today+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.sales||!d.cash||!d.stock)throw 0;if(confirm('Replace current Storap records with this backup?')){db=d;save();alert('Backup restored.')}}catch{alert('This backup file is not valid.')}};r.readAsText(f)}
+function clearData(){if(confirm('Permanently clear all Storap records on this device? Download a backup first.')){localStorage.removeItem('storap_db_v2');location.reload()}}
+$('today').textContent=new Date().toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+setupDateForms();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body>
-</html>
-create storap homepage
+</body></html>
